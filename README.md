@@ -63,7 +63,7 @@ git commit -m "content: new note"
 git push
 ```
 
-不需要 GitHub Actions，也不需要构建。
+如果本机没有安装 Git，也可以直接在 GitHub 仓库页面编辑或上传文件，提交后 Pages 会自动重建。不需要 GitHub Actions，也不需要构建。
 
 ## 修改内容
 
