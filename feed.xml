@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>HXQ · Blog</title>
+    <link>https://hxq629.github.io/</link>
+    <description>关于设计工程、AI 原生应用与开源的长期思考。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Sat, 28 Nov 2026 10:00:00 +0800</lastBuildDate>
+    <atom:link href="https://hxq629.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>终端美学的克制：如何让界面像一台精密仪器</title>
+      <link>https://hxq629.github.io/posts/designing-a-terminal-aesthetic.html</link>
+      <guid>https://hxq629.github.io/posts/designing-a-terminal-aesthetic.html</guid>
+      <pubDate>Sat, 28 Nov 2026 10:00:00 +0800</pubDate>
+      <category>Design</category>
+      <description>科技感不是霓虹、发光和故障艺术。真正让界面显得高级的，是信息密度、留白与秩序之间的精确平衡。</description>
+    </item>
+    <item>
+      <title>用 120 行 Canvas 代码，造一片会呼吸的星云</title>
+      <link>https://hxq629.github.io/posts/canvas-particle-system.html</link>
+      <guid>https://hxq629.github.io/posts/canvas-particle-system.html</guid>
+      <pubDate>Thu, 12 Nov 2026 10:00:00 +0800</pubDate>
+      <category>Code</category>
+      <description>不用 Three.js，不引入任何依赖。从零实现一个轻量、克制、尊重性能的 Canvas 粒子网络。</description>
+    </item>
+    <item>
+      <title>零构建静态博客：把复杂留给思考，把简单留给发布</title>
+      <link>https://hxq629.github.io/posts/static-blog-architecture.html</link>
+      <guid>https://hxq629.github.io/posts/static-blog-architecture.html</guid>
+      <pubDate>Fri, 30 Oct 2026 10:00:00 +0800</pubDate>
+      <category>Engineering</category>
+      <description>没有打包器，没有 node_modules，没有构建流水线。一个纯 HTML/CSS/JS 的博客，为什么反而更难做，也更容易长期维护。</description>
+    </item>
+    <item>
+      <title>写作是开发者的第二编译器</title>
+      <link>https://hxq629.github.io/posts/writing-as-a-developer.html</link>
+      <guid>https://hxq629.github.io/posts/writing-as-a-developer.html</guid>
+      <pubDate>Sun, 18 Oct 2026 10:00:00 +0800</pubDate>
+      <category>Thinking</category>
+      <description>代码把想法编译成可执行的程序，写作把想法编译成可理解的语言。两者训练的是同一种能力。</description>
+    </item>
+  </channel>
+</rss>

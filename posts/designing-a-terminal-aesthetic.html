@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>终端美学的克制：如何让界面像一台精密仪器 — HXQ</title>
+  <meta name="description" content="科技感不是霓虹、发光和故障艺术。真正让界面显得高级的，是信息密度、留白与秩序之间的精确平衡。">
+  <meta name="theme-color" content="#05080b">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="终端美学的克制：如何让界面像一台精密仪器">
+  <meta property="og:description" content="拆解一个科技风博客背后的全部视觉决策。">
+  <meta property="og:url" content="https://hxq629.github.io/posts/designing-a-terminal-aesthetic.html">
+  <meta property="og:image" content="https://hxq629.github.io/assets/img/og.png">
+  <link rel="canonical" href="https://hxq629.github.io/posts/designing-a-terminal-aesthetic.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="HXQ · Blog" href="../feed.xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/article.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('nexus-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="article-page">
+  <a class="skip-link" href="#article">跳到正文</a>
+  <div class="article-progress" aria-hidden="true"><span id="readingProgress"></span></div>
+
+  <header class="site-header article-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="返回首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 2 29 9v14L16 30 3 23V9L16 2Z" stroke="currentColor" stroke-width="1.3"/><path d="M10 20V12l6 8 6-8v8" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-text">HXQ<span class="brand-slash">/</span><span class="brand-sub">LOG</span></span>
+      </a>
+      <nav class="article-nav" aria-label="文章导航">
+        <a class="article-back" href="../index.html">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>返回首页</span>
+        </a>
+        <a class="icon-btn" href="https://github.com/hxq629" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.17c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        </a>
+        <button class="icon-btn theme-btn" id="themeToggle" type="button" aria-label="切换主题" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.5 8.5 0 1 0 10.2 10.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-main" id="article">
+    <article>
+      <header class="article-hero">
+        <div class="article-kicker">
+          <span class="post-cat">DESIGN</span>
+          <span>2026.11.28</span>
+          <span>8 MIN READ</span>
+          <span>ESSAY / 001</span>
+        </div>
+        <h1>终端美学的克制：如何让界面像一台精密仪器</h1>
+        <p class="article-lede">科技感不是霓虹、发光和故障艺术。真正让界面显得「高级」的，是信息密度、留白与秩序之间的精确平衡。这篇文章拆解我设计这个博客时的全部视觉决策。</p>
+        <div class="article-byline">
+          <img class="byline-avatar" src="../assets/img/avatar.png" onerror="this.onerror=null;this.src='../assets/img/avatar.svg'" alt="" width="34" height="34">
+          <strong>HXQ</strong>
+          <span class="byline-sep">/</span>
+          <span>设计工程笔记</span>
+          <span class="byline-sep">/</span>
+          <span>约 2,400 字</span>
+        </div>
+      </header>
+
+      <div class="article-banner" aria-hidden="true">
+        <div class="banner-grid"></div>
+        <div class="banner-orbit o1"></div>
+        <div class="banner-orbit o2"></div>
+        <div class="banner-core">CLARITY<em>IS A FEATURE</em></div>
+        <span class="banner-meta">SYS.ARCH / 001<br>VISUAL SYSTEM NOTES</span>
+        <span class="banner-coord">30.2741° N<br>120.1551° E</span>
+      </div>
+
+      <div class="article-layout">
+        <aside class="toc" aria-label="文章目录">
+          <span class="toc-title">On this page</span>
+          <nav class="toc-list">
+            <a href="#not-decoration">科技感不是装饰</a>
+            <a href="#physical-rules">建立一套物理规则</a>
+            <a href="#density">让信息拥有密度</a>
+            <a href="#motion">动效是仪器的反馈</a>
+            <a href="#restraint">克制是最难的设计</a>
+          </nav>
+          <p class="toc-note">这篇是「重新设计个人站点」系列的第一篇。<br><a href="../index.html#writing">返回全部文章 ↗</a></p>
+        </aside>
+
+        <div class="article-body">
+          <p>我见过太多被称为「科技风」的界面：深色背景、霓虹渐变、发光的边框、无处不在的 HUD 圆环，以及为了显得未来而故意做旧的故障效果。它们在第一眼确实抓人，但三秒之后，你会发现自己不知道该看哪里。</p>
+
+          <p>这是我理解的科技感误区：把「未来」当成一种装饰风格，而不是一种<strong>信息组织方式</strong>。真正让人信任的科技界面，往往不喧哗。它更像一台精密仪器——每个刻度都有原因，每一条线都指向某个功能，安静，但你知道它随时在工作。</p>
+
+          <p>重新设计这个博客时，我给自己定了一条规则：<strong>如果某个视觉元素删掉之后，信息没有变弱，那它就应该被删掉。</strong>下面的内容，是这条规则推导出来的结果。</p>
+
+          <h2 id="not-decoration">科技感不是装饰，是可信度</h2>
+
+          <p>我们觉得一台示波器、一块航空仪表盘、一个专业音频软件「有科技感」，并不是因为它们用了多少蓝色光效，而是因为它们传达出一种明确的信号：<strong>这里的每个像素都被校准过。</strong></p>
+
+          <p>这种可信度来自三个层面：</p>
+
+          <ul>
+            <li><strong>一致性</strong>——同样的操作，永远得到同样的反馈；</li>
+            <li><strong>可预测性</strong>——视觉层级稳定，用户能建立心理地图；</li>
+            <li><strong>克制</strong>——不把注意力浪费在与任务无关的地方。</li>
+          </ul>
+
+          <p>所以这个站点没有使用大面积渐变，没有玻璃拟态的堆叠，也没有跟随鼠标的夸张光斑。它只有一套近乎苛刻的网格、两种强调色、和非常有限的动效。所有的「科技感」，都来自结构与节奏，而不是特效。</p>
+
+          <blockquote>
+            <p>高级感不是加出来的，是减出来的。当每一个元素都恰好待在该在的位置，界面自然会产生一种秩序感。</p>
+          </blockquote>
+
+          <h2 id="physical-rules">先建立一套物理规则</h2>
+
+          <p>设计系统最怕的不是元素少，而是规则模糊。一旦「差不多就行」进入决策，界面就会开始松动。因此我先定义了这套站点的物理常量：</p>
+
+          <div class="code-block">
+            <div class="code-head"><span class="code-lang">css</span><span>tokens.css</span></div>
+<pre><code><span class="token-comment">/* 一个近乎单色的系统，只保留一种强调色 */</span>
+<span class="token-keyword">:root</span> {
+  <span class="token-keyword">--bg</span>: <span class="token-string">#05080b</span>;
+  <span class="token-keyword">--text</span>: <span class="token-string">#eaf3f1</span>;
+  <span class="token-keyword">--muted</span>: <span class="token-string">#8b9da3</span>;
+  <span class="token-keyword">--line</span>: <span class="token-string">rgba(166, 214, 207, 0.12)</span>;
+  <span class="token-keyword">--mint</span>: <span class="token-string">#63f2c8</span>;
+  <span class="token-keyword">--blue</span>: <span class="token-string">#86a8ff</span>;
+
+  <span class="token-keyword">--font-display</span>: <span class="token-string">"Space Grotesk"</span>, sans-serif;
+  <span class="token-keyword">--font-mono</span>: <span class="token-string">"JetBrains Mono"</span>, monospace;
+}</code></pre>
+          </div>
+
+          <p>这里有两个关键决定。</p>
+
+          <p><strong>第一，把强调色压缩到一种。</strong>薄荷绿负责所有「活」的信号：链接、状态点、重点、交互反馈。蓝色只作为极低频的辅助，用于粒子连线和极少数的次级信息。颜色越少，每种颜色的语义就越强。</p>
+
+          <p><strong>第二，所有分隔线使用同一种半透明色。</strong>它不是一个固定的灰，而是带一点点青的 <code>rgba(166, 214, 207, 0.12)</code>。在深色背景上，它几乎不可见；但当内容靠近时，你会感觉到结构。这种「若有若无」比一条实线更接近仪器面板的质感。</p>
+
+          <p>字体同样只做两件事：Space Grotesk 负责标题与正文的骨架，JetBrains Mono 负责所有「系统语言」——编号、标签、状态、坐标、代码。等宽字体在这里不是装饰，它是<strong>信息类型的标记</strong>：看到等宽字，你就知道这是机器在说话。</p>
+
+          <h2 id="density">让信息拥有密度，而不是噪音</h2>
+
+          <p>科技界面通常信息很多，但「多」不等于「挤」。我用的方法是将信息分层，而不是把它们塞进同一个视觉层级：</p>
+
+          <ol>
+            <li><strong>主层</strong>：标题、正文、主要操作。字号大、对比高、留白充足。</li>
+            <li><strong>结构层</strong>：编号、日期、分类、坐标。等宽小字，低对比，但始终对齐。</li>
+            <li><strong>环境层</strong>：网格、粒子、扫描线。几乎不可见，只提供氛围。</li>
+          </ol>
+
+          <p>以首屏为例。你第一眼看到的是两行标题，第二眼是人名和介绍，然后是按钮，最后才会注意到右下角的「SYS / 01」和坐标。这个顺序是被设计过的，不是随机的。环境层永远不抢主层，但它让整个画面「有东西可看」。</p>
+
+          <div class="callout">
+            <span class="callout-label">A practical rule</span>
+            <p>如果你不确定某个装饰该不该存在，把它调到 10% 不透明度，然后问自己：删掉它，画面会变空吗？如果不会，删掉。如果会，再想它是否可以用结构（对齐、留白、分隔线）来替代。</p>
+          </div>
+
+          <p>网格也是同样的逻辑。这个站点的主网格是 82px，所有内容都落在 12 列的隐式节奏上。你看不见网格，但你能感觉到「东西都在该在的位置」。当视口变化时，网格会重排，但基线关系不会崩。</p>
+
+          <h2 id="motion">动效应该像仪器的反馈，而不是表演</h2>
+
+          <p>我对动效的要求只有一句话：<strong>它必须解释发生了什么。</strong></p>
+
+          <p>导航下划线从左侧展开，是在告诉你「当前章节被选中」；按钮悬停时轻微上浮，是在告诉你「这是可点击的」；滚动进度条增长，是在告诉你「你读到哪儿了」。这些动效都有信息功能。</p>
+
+          <p>反过来，一个没有原因的粒子爆炸、一段自动播放的 3D 转场、一个跟随鼠标的强光斑，只是在表演。它们会消耗注意力，却不会增加理解。</p>
+
+          <p>所以首屏的粒子系统被刻意做得很轻：节点半径 0.6–2px，连线透明度不超过 0.18，鼠标只产生很弱的引力。它的作用是让背景「有呼吸」，而不是让你盯着它看。当用户开启「减少动态效果」时，它会完全静止——这是可访问性，也是尊重。</p>
+
+          <div class="code-block">
+            <div class="code-head"><span class="code-lang">js</span><span>respect-the-user.js</span></div>
+<pre><code><span class="token-keyword">const</span> reduceMotion = window.matchMedia(
+  <span class="token-string">"(prefers-reduced-motion: reduce)"</span>
+).matches;
+
+<span class="token-keyword">if</span> (reduceMotion) {
+  drawStaticFrame();   <span class="token-comment">// 只画一帧，不启动循环</span>
+} <span class="token-keyword">else</span> {
+  requestAnimationFrame(step);
+}</code></pre>
+          </div>
+
+          <p>这段代码只有几行，但它决定了这个站点对一部分用户是否可用。很多「炫酷」的站点在这里失败：它们把动效当成默认，把静止当成降级。正确的顺序应该反过来——<strong>静止是默认，动效是增强。</strong></p>
+
+          <h2 id="restraint">克制，是最难的设计</h2>
+
+          <p>做完这个站点之后，我删掉的东西比留下的多得多：一个 3D 头像、一组彩色渐变标签、一个会自动打字的 Hero、三层玻璃卡片、以及至少五种不同的 hover 效果。每删一个，画面都更安静一点，信息也更清楚一点。</p>
+
+          <p>但克制不等于无聊。真正的张力来自对比：大标题与小号等宽字的对比，深色背景与一点点薄荷绿的对比，密集的信息与大面积留白的对比。你需要先建立秩序，才有资格在少数地方打破它。</p>
+
+          <p>如果要用一句话总结这套设计：<strong>让界面像一台你愿意每天使用的仪器——不喧哗，但每个细节都经过校准。</strong></p>
+
+          <div class="article-end">
+            <span><i class="status-dot" aria-hidden="true"></i> END OF NOTE / 001</span>
+            <span>写于 China / Remote · 2026.11</span>
+          </div>
+
+          <a class="article-next" href="canvas-particle-system.html">
+            <div>
+              <span>NEXT / 002</span>
+              <strong>用 120 行 Canvas 代码，造一片会呼吸的星云</strong>
+            </div>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer article-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 2 29 9v14L16 30 3 23V9L16 2Z" stroke="currentColor" stroke-width="1.3"/><path d="M10 20V12l6 8 6-8v8" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        </span>
+        <div>
+          <strong>HXQ</strong>
+          <span>全栈开发者 / 独立构建者</span>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>© <span id="year">2026</span> HXQ</span>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="../index.html">返回首页</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="../feed.xml">RSS</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/article.js" defer></script>
+</body>
+</html>

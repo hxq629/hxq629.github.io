@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>写作是开发者的第二编译器 — HXQ</title>
+  <meta name="description" content="代码把想法编译成可执行的程序，写作把想法编译成可理解的语言。两者训练的是同一种能力：把模糊的东西变精确。">
+  <meta name="theme-color" content="#05080b">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="写作是开发者的第二编译器">
+  <meta property="og:description" content="把模糊的东西变精确，是工程与写作共同的核心能力。">
+  <meta property="og:url" content="https://hxq629.github.io/posts/writing-as-a-developer.html">
+  <meta property="og:image" content="https://hxq629.github.io/assets/img/og.png">
+  <link rel="canonical" href="https://hxq629.github.io/posts/writing-as-a-developer.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="HXQ · Blog" href="../feed.xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/article.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('nexus-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="article-page">
+  <a class="skip-link" href="#article">跳到正文</a>
+  <div class="article-progress" aria-hidden="true"><span id="readingProgress"></span></div>
+
+  <header class="site-header article-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="返回首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 2 29 9v14L16 30 3 23V9L16 2Z" stroke="currentColor" stroke-width="1.3"/><path d="M10 20V12l6 8 6-8v8" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-text">HXQ<span class="brand-slash">/</span><span class="brand-sub">LOG</span></span>
+      </a>
+      <nav class="article-nav" aria-label="文章导航">
+        <a class="article-back" href="../index.html">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>返回首页</span>
+        </a>
+        <a class="icon-btn" href="https://github.com/hxq629" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.17c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        </a>
+        <button class="icon-btn theme-btn" id="themeToggle" type="button" aria-label="切换主题" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.5 8.5 0 1 0 10.2 10.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-main" id="article">
+    <article>
+      <header class="article-hero">
+        <div class="article-kicker">
+          <span class="post-cat">THINKING</span>
+          <span>2026.10.18</span>
+          <span>5 MIN READ</span>
+          <span>NOTE / 004</span>
+        </div>
+        <h1>写作是开发者的第二编译器</h1>
+        <p class="article-lede">代码把想法编译成可执行的程序，写作把想法编译成可理解的语言。两者训练的是同一种能力：把模糊的东西变精确。</p>
+        <div class="article-byline">
+          <img class="byline-avatar" src="../assets/img/avatar.png" onerror="this.onerror=null;this.src='../assets/img/avatar.svg'" alt="" width="34" height="34">
+          <strong>HXQ</strong>
+          <span class="byline-sep">/</span>
+          <span>Thinking in Public</span>
+          <span class="byline-sep">/</span>
+          <span>约 1,500 字</span>
+        </div>
+      </header>
+
+      <div class="article-banner" aria-hidden="true">
+        <div class="banner-grid"></div>
+        <div class="banner-orbit o1"></div>
+        <div class="banner-orbit o2"></div>
+        <div class="banner-core">WRITE<em>TO THINK</em></div>
+        <span class="banner-meta">NOTE / 004<br>SECOND COMPILER</span>
+        <span class="banner-coord">READ · WRITE<br>REPEAT</span>
+      </div>
+
+      <div class="article-layout">
+        <aside class="toc" aria-label="文章目录">
+          <span class="toc-title">On this page</span>
+          <nav class="toc-list">
+            <a href="#compression">写作是一种压缩</a>
+            <a href="#naming">命名的力量</a>
+            <a href="#notes-to-essay">从笔记到文章</a>
+            <a href="#compounding">公开写作的复利</a>
+            <a href="#start">现在就开始写</a>
+          </nav>
+          <p class="toc-note">这篇是「思考与工作方式」系列的第一篇。<br><a href="../index.html#writing">返回全部文章 ↗</a></p>
+        </aside>
+
+        <div class="article-body">
+          <p>刚工作那几年，我很少写东西。理由很充分：代码已经能表达一切，文档是给不读代码的人看的，而我的时间应该花在「真正的工程」上。</p>
+
+          <p>后来我发现自己反复犯同一类错误：同一个设计问题，过几个月又踩一遍；一个复杂的模块，讲给同事听时总是磕磕绊绊；面试时被问「你做过最有挑战的项目是什么」，脑子里有一堆细节，却组织不出一句完整的话。</p>
+
+          <p>这些问题看起来不相干，但它们指向同一件事：<strong>我以为自己懂了，其实只是「熟悉」。</strong></p>
+
+          <p>写作强迫我把「熟悉」变成「理解」。它的作用和编译器很像：把人类脑子里的模糊意图，翻译成一种可以被检查、被传播、被反驳的形式。</p>
+
+          <h2 id="compression">写作是一种压缩</h2>
+
+          <p>编译器的核心工作之一是压缩：把高级语言里冗余的表达，转换成更紧凑的中间表示。写作也一样。一篇好的技术文章，不是把你知道的全部倒出来，而是找到那个<strong>最小的、能承载核心洞察的结构</strong>。</p>
+
+          <p>我常用的方法是「三句话测试」：</p>
+
+          <ol>
+            <li>这篇文章想解决什么问题？</li>
+            <li>我的核心观点是什么？</li>
+            <li>读者读完能带走什么？</li>
+          </ol>
+
+          <p>如果这三句话写不出来，说明我还没想清楚，文章也不值得写。很多时候，写到一半卡住，不是表达能力问题，而是理解还有缺口。写作在这里扮演的是<strong>静态分析器</strong>：它会在你自以为通顺的地方，暴露出逻辑的未定义行为。</p>
+
+          <blockquote>
+            <p>如果你不能用三句话讲清楚一个设计，那你大概率还没有真正理解它。</p>
+          </blockquote>
+
+          <h2 id="naming">命名的力量</h2>
+
+          <p>程序员都知道命名很难。变量名、函数名、模块名，一个好的名字能省掉十行注释。写作里的命名同样重要：给问题起一个准确的名字，往往就解决了一半。</p>
+
+          <p>比如「技术债」这个词。它把一类分散的现象——临时方案、跳过测试、模糊的边界——压缩成一个可以讨论、可以度量、可以排期的概念。没有这个名字，团队只会在每次事故后重复争吵；有了它，大家至少能在同一个平面上对话。</p>
+
+          <p>再比如「设计工程」（design engineering）。它描述的是设计与实现之间那段经常被忽略的地带：不是画完图交给前端，也不是前端自己猜设计，而是同一个人对最终体验负责。这个名字帮我找到了很多同类，也帮我解释了自己到底在做什么。</p>
+
+          <p>命名的本质是<strong>建立抽象</strong>。抽象不是把东西变简单，而是把不重要的细节藏起来，让重要的关系浮出来。写作训练的就是这种能力。</p>
+
+          <h2 id="notes-to-essay">从笔记到文章</h2>
+
+          <p>我的写作流程很笨，但很稳定：</p>
+
+          <ul>
+            <li><strong>捕捉</strong>：遇到值得记的想法，先写一行，不展开；</li>
+            <li><strong>发酵</strong>：让它在笔记里躺几天，看还会不会想起；</li>
+            <li><strong>连线</strong>：把相关的笔记放在一起，找共同的结构；</li>
+            <li><strong>成文</strong>：只保留能支撑核心观点的那部分；</li>
+            <li><strong>冷读</strong>：隔一天再读，删掉所有「看起来很厉害但没信息量」的句子。</li>
+          </ul>
+
+          <p>最后一步最重要。初稿里总有一些句子，是为了显得聪明而写的。它们读起来很顺，但删掉之后文章反而更清楚。好文章的标志不是「每句都精彩」，而是<strong>没有一句是多余的</strong>。</p>
+
+          <p>我也不追求日更。写作不是输出指标，而是思考的副产品。如果今天没有值得写的东西，那就不写。保持低频率但高密度，比每天生产正确的废话更有价值。</p>
+
+          <h2 id="compounding">公开写作的复利</h2>
+
+          <p>公开写作最大的回报，不是流量，而是<strong>被迫精确</strong>。</p>
+
+          <p>当你知道有人会读，你会不自觉地检查每一个论点：这个结论有依据吗？这个类比会不会误导？我是不是把个人经验当成了普遍规律？这种自我审查，比任何写作课都有效。</p>
+
+          <p>其次是连接。过去几年，我因为一些文章认识了合作者、读者和朋友。他们不是因为我的简历找到我，而是因为某句话恰好回答了他们的困惑。这种连接的质量，远高于任何社交场合的交换名片。</p>
+
+          <p>最后是时间。一篇三年前写的文章，今天还在被搜索到、被引用、被讨论。代码会过时，项目会归档，但一个想清楚的观点可以存活很久。从这个角度看，写作是开发者少有的<strong>可复利资产</strong>。</p>
+
+          <h2 id="start">现在就开始写</h2>
+
+          <p>如果你还没开始，我的建议不是「先学写作」，而是「先写一篇你真正想搞清楚的东西」。</p>
+
+          <p>不要写教程，除非你刚踩过一个坑；不要写综述，除非你读完了所有原始资料；不要追求爆款，那不在你的控制范围内。写那个让你困惑、让你兴奋、让你在洗澡时突然想到的问题。</p>
+
+          <p>然后把它发出来。哪怕只有一个读者，哪怕写得不够好。因为写作真正的收益，发生在你按下发布键之前的那几个小时里——你被迫把一个模糊的念头，变成了一个可以站得住的东西。</p>
+
+          <p>代码让机器理解你，写作让人理解你。两者都值得练一辈子。</p>
+
+          <div class="article-end">
+            <span><i class="status-dot" aria-hidden="true"></i> END OF NOTE / 004</span>
+            <span>写于 China / Remote · 2026.10</span>
+          </div>
+
+          <a class="article-next" href="designing-a-terminal-aesthetic.html">
+            <div>
+              <span>BACK TO / 001</span>
+              <strong>终端美学的克制：如何让界面像一台精密仪器</strong>
+            </div>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer article-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 2 29 9v14L16 30 3 23V9L16 2Z" stroke="currentColor" stroke-width="1.3"/><path d="M10 20V12l6 8 6-8v8" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        </span>
+        <div>
+          <strong>HXQ</strong>
+          <span>全栈开发者 / 独立构建者</span>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>© <span id="year">2026</span> HXQ</span>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="../index.html">返回首页</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="../feed.xml">RSS</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/article.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — 信号丢失 — HXQ</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('nexus-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    .error-page {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 100px 24px;
+    }
+    .error-grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 76px 76px;
+      mask-image: radial-gradient(ellipse at 50% 50%, #000, transparent 72%);
+      opacity: .55;
+    }
+    .error-inner { position: relative; text-align: center; max-width: 680px; }
+    .error-code {
+      font-family: var(--font-display);
+      font-size: clamp(7rem, 24vw, 17rem);
+      line-height: .8;
+      letter-spacing: -.08em;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--line-strong);
+      user-select: none;
+    }
+    .error-code span { color: var(--mint); -webkit-text-stroke: 0; }
+    .error-kicker {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: .2em;
+      color: var(--mint);
+      margin: 30px 0 14px;
+    }
+    .error-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 500;
+      letter-spacing: -.035em;
+      margin-bottom: 14px;
+    }
+    .error-desc { color: var(--muted); font-size: 14px; line-height: 1.9; max-width: 440px; margin: 0 auto 32px; }
+    .error-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .error-foot {
+      position: absolute;
+      bottom: 24px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: .12em;
+      color: var(--faint);
+    }
+  </style>
+</head>
+<body>
+  <main class="error-page">
+    <div class="error-grid" aria-hidden="true"></div>
+    <div class="error-inner">
+      <div class="error-code" aria-hidden="true">4<span>0</span>4</div>
+      <p class="error-kicker">SIGNAL LOST / ROUTE NOT FOUND</p>
+      <h1 class="error-title">这个地址没有内容。</h1>
+      <p class="error-desc">可能链接已经失效，也可能它从未存在过。回到首页，继续读点别的。</p>
+      <div class="error-actions">
+        <a class="btn btn-primary" href="index.html">
+          <span>返回首页</span>
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="index.html#writing">浏览文章</a>
+      </div>
+    </div>
+    <div class="error-foot">
+      <span>SYS.STATUS: DEGRADED</span>
+      <span>·</span>
+      <span>https://hxq629.github.io/</span>
+    </div>
+  </main>
+</body>
+</html>

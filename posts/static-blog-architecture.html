@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>零构建静态博客：把复杂留给思考，把简单留给发布 — HXQ</title>
+  <meta name="description" content="没有打包器，没有 node_modules，没有构建流水线。一个纯 HTML/CSS/JS 的博客，为什么反而更难做，也更容易长期维护。">
+  <meta name="theme-color" content="#05080b">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="零构建静态博客：把复杂留给思考，把简单留给发布">
+  <meta property="og:description" content="没有打包器，没有 node_modules，没有构建流水线。">
+  <meta property="og:url" content="https://hxq629.github.io/posts/static-blog-architecture.html">
+  <meta property="og:image" content="https://hxq629.github.io/assets/img/og.png">
+  <link rel="canonical" href="https://hxq629.github.io/posts/static-blog-architecture.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="HXQ · Blog" href="../feed.xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/article.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('nexus-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="article-page">
+  <a class="skip-link" href="#article">跳到正文</a>
+  <div class="article-progress" aria-hidden="true"><span id="readingProgress"></span></div>
+
+  <header class="site-header article-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="返回首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 2 29 9v14L16 30 3 23V9L16 2Z" stroke="currentColor" stroke-width="1.3"/><path d="M10 20V12l6 8 6-8v8" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-text">HXQ<span class="brand-slash">/</span><span class="brand-sub">LOG</span></span>
+      </a>
+      <nav class="article-nav" aria-label="文章导航">
+        <a class="article-back" href="../index.html">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>返回首页</span>
+        </a>
+        <a class="icon-btn" href="https://github.com/hxq629" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.17c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        </a>
+        <button class="icon-btn theme-btn" id="themeToggle" type="button" aria-label="切换主题" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.5 8.5 0 1 0 10.2 10.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-main" id="article">
+    <article>
+      <header class="article-hero">
+        <div class="article-kicker">
+          <span class="post-cat">ENGINEERING</span>
+          <span>2026.10.30</span>
+          <span>7 MIN READ</span>
+          <span>NOTE / 003</span>
+        </div>
+        <h1>零构建静态博客：把复杂留给思考，把简单留给发布</h1>
+        <p class="article-lede">没有打包器，没有 node_modules，没有构建流水线。一个纯 HTML/CSS/JS 的博客，为什么反而更难做，也更容易长期维护。</p>
+        <div class="article-byline">
+          <img class="byline-avatar" src="../assets/img/avatar.png" onerror="this.onerror=null;this.src='../assets/img/avatar.svg'" alt="" width="34" height="34">
+          <strong>HXQ</strong>
+          <span class="byline-sep">/</span>
+          <span>Engineering Notes</span>
+          <span class="byline-sep">/</span>
+          <span>约 2,100 字</span>
+        </div>
+      </header>
+
+      <div class="article-banner" aria-hidden="true">
+        <div class="banner-grid"></div>
+        <div class="banner-orbit o1"></div>
+        <div class="banner-orbit o2"></div>
+        <div class="banner-core">ZERO<em>BUILD STEP</em></div>
+        <span class="banner-meta">ARCH / 003<br>STATIC BY DEFAULT</span>
+        <span class="banner-coord">HTML · CSS · JS<br>GITHUB PAGES</span>
+      </div>
+
+      <div class="article-layout">
+        <aside class="toc" aria-label="文章目录">
+          <span class="toc-title">On this page</span>
+          <nav class="toc-list">
+            <a href="#budget">复杂度是有预算的</a>
+            <a href="#three-files">三个文件就够了</a>
+            <a href="#paths">路径是唯一的陷阱</a>
+            <a href="#deploy">发布应该是无聊的</a>
+            <a href="#upgrade">什么时候该升级</a>
+          </nav>
+          <p class="toc-note">站点源码：<a href="https://github.com/hxq629" target="_blank" rel="noopener">GitHub ↗</a></p>
+        </aside>
+
+        <div class="article-body">
+          <p>这个博客没有 <code>package.json</code>，没有 <code>node_modules</code>，没有构建命令。你看到的每一个页面，都是一份可以直接双击打开的 HTML 文件。CSS 和 JS 也是手写的，没有预处理器，没有打包。</p>
+
+          <p>这不是对现代工具的抵制。React、Vite、Tailwind 都很好，我在工作里每天都在用。但这个博客不需要它们。更准确地说：<strong>它承担不起它们带来的长期维护成本。</strong></p>
+
+          <p>一个人写博客，最大的敌人不是「功能不够」，而是「半年后不想再碰它」。每一次依赖升级、每一次构建报错、每一次安全告警，都会增加放弃的概率。所以我对这个项目的第一个设计决策不是视觉，而是：<strong>把复杂度预算压到接近零。</strong></p>
+
+          <h2 id="budget">复杂度是有预算的</h2>
+
+          <p>任何项目都有一个隐形的复杂度预算。你可以在三个地方花它：</p>
+
+          <ul>
+            <li><strong>构建时</strong>：打包、转译、优化、生成；</li>
+            <li><strong>运行时</strong>：框架、状态管理、客户端路由；</li>
+            <li><strong>维护时</strong>：依赖升级、API 变化、安全补丁。</li>
+          </ul>
+
+          <p>大多数技术选型只考虑了前两项，忽略了第三项。而第三项恰恰是个人项目最容易破产的地方。一个博客的真正生命周期不是「上线那一刻」，而是「三年后你还愿不愿意更新它」。</p>
+
+          <p>零构建的代价是：你必须自己处理一些框架本来会帮你做的事，比如模板复用、文章列表、RSS。但收益是：<strong>没有东西会在半夜坏掉。</strong>浏览器能打开 HTML，GitHub Pages 能托管静态文件，这两件事在可见的未来都不会变。</p>
+
+          <blockquote>
+            <p>最好的架构不是最强的架构，而是你不在的时候也能继续工作的架构。</p>
+          </blockquote>
+
+          <h2 id="three-files">三个文件就够了</h2>
+
+          <p>整个站点的结构非常扁平：</p>
+
+          <div class="code-block">
+            <div class="code-head"><span class="code-lang">text</span><span>structure.txt</span></div>
+<pre><code>.
+├── index.html
+├── 404.html
+├── feed.xml
+├── robots.txt
+├── sitemap.xml
+├── assets/
+│   ├── css/
+│   │   ├── style.css
+│   │   └── article.css
+│   ├── js/
+│   │   ├── main.js
+│   │   └── article.js
+│   ├── fonts/
+│   └── img/
+└── posts/
+    ├── designing-a-terminal-aesthetic.html
+    ├── canvas-particle-system.html
+    ├── static-blog-architecture.html
+    └── writing-as-a-developer.html</code></pre>
+          </div>
+
+          <p>没有模板引擎，意味着每篇文章的头部和尾部是重复的。这听起来很笨，但它带来一个巨大的好处：<strong>任何一个页面都可以独立存在。</strong>你可以直接打开它、编辑它、部署它，不需要理解整个系统。</p>
+
+          <p>重复的代价是修改导航时要改五个文件。我用一个小脚本解决这个问题：所有公共片段用占位符标记，发布前统一替换。脚本只有几十行，比引入一个静态站点生成器轻得多。</p>
+
+          <p>更重要的是，这种结构让「写作」和「工程」彻底分开。写新文章时，我只需要复制一篇文章的骨架，替换标题和正文。不需要配置 front matter，不需要跑 dev server，也不需要担心 Markdown 渲染器又把某个字符吃掉了。</p>
+
+          <h2 id="paths">路径是唯一的陷阱</h2>
+
+          <p>零构建站点最容易出错的地方不是代码，而是路径。</p>
+
+          <p>GitHub Pages 有两种发布方式：用户站点（<code>username.github.io</code>）和项目站点（<code>username.github.io/repo</code>）。前者部署在根路径，后者部署在子路径。如果你在 CSS 里写了 <code>/assets/style.css</code>，项目站点就会 404。</p>
+
+          <p>我的规则是：<strong>永远使用相对路径。</strong></p>
+
+          <div class="code-block">
+            <div class="code-head"><span class="code-lang">html</span><span>paths.html</span></div>
+<pre><code><span class="token-comment">&lt;!-- 首页 --&gt;</span>
+&lt;link rel=<span class="token-string">"stylesheet"</span> href=<span class="token-string">"assets/css/style.css"</span>&gt;
+
+<span class="token-comment">&lt;!-- posts/ 下的文章 --&gt;</span>
+&lt;link rel=<span class="token-string">"stylesheet"</span> href=<span class="token-string">"../assets/css/style.css"</span>&gt;
+
+<span class="token-comment">&lt;!-- 返回首页 --&gt;</span>
+&lt;a href=<span class="token-string">"../index.html"</span>&gt;返回首页&lt;/a&gt;</code></pre>
+          </div>
+
+          <p>相对路径让整个站点可以在任何子目录下运行：本地文件系统、GitHub Pages 项目页、自己的域名，甚至打包进一个桌面应用。你不需要在部署时修改任何配置。</p>
+
+          <p>唯一的例外是 canonical URL 和 Open Graph 图片，它们必须是绝对地址。这两个值我在发布脚本里统一替换，不手写。</p>
+
+          <h2 id="deploy">发布应该是无聊的</h2>
+
+          <p>我喜欢「无聊」的发布流程。不是因为它酷，而是因为无聊意味着可预测。</p>
+
+          <p>这个站点的发布只有一步：把文件推到 GitHub 的 <code>main</code> 分支。GitHub Pages 会自动检测并发布，通常一到两分钟。没有构建队列，没有缓存失效，没有环境变量。</p>
+
+          <p>如果你用 GitHub Actions，也可以做到同样简单：</p>
+
+          <div class="code-block">
+            <div class="code-head"><span class="code-lang">yaml</span><span>deploy.yml</span></div>
+<pre><code><span class="token-keyword">name</span>: Deploy static site
+
+<span class="token-keyword">on</span>:
+  <span class="token-keyword">push</span>:
+    <span class="token-keyword">branches</span>: [main]
+
+<span class="token-keyword">permissions</span>:
+  <span class="token-keyword">contents</span>: read
+  <span class="token-keyword">pages</span>: write
+  <span class="token-keyword">id-token</span>: write
+
+<span class="token-keyword">jobs</span>:
+  <span class="token-keyword">deploy</span>:
+    <span class="token-keyword">runs-on</span>: ubuntu-latest
+    <span class="token-keyword">steps</span>:
+      - <span class="token-keyword">uses</span>: actions/checkout@v4
+      - <span class="token-keyword">uses</span>: actions/configure-pages@v5
+      - <span class="token-keyword">uses</span>: actions/upload-pages-artifact@v3
+        <span class="token-keyword">with</span>:
+          <span class="token-keyword">path</span>: <span class="token-string">"."</span>
+      - <span class="token-keyword">uses</span>: actions/deploy-pages@v4</code></pre>
+          </div>
+
+          <p>但这个站点没有用 Actions，因为分支发布更少一层。少一层，就少一个可能坏掉的地方。GitHub 的 Pages 构建器会直接托管仓库里的静态文件，连 artifact 都不需要上传。</p>
+
+          <p>发布脚本本身也尽量短：读取文件、生成摘要、提交、等待 Pages 状态变成 <code>built</code>。整个过程不需要人在旁边守着。</p>
+
+          <h2 id="upgrade">什么时候该升级</h2>
+
+          <p>零构建不是信仰，是权衡。它在某些情况下确实不够用：</p>
+
+          <ol>
+            <li><strong>文章超过一百篇</strong>，手工维护列表开始痛苦；</li>
+            <li><strong>需要多语言</strong>，重复内容变得不可控；</li>
+            <li><strong>需要服务端能力</strong>，比如评论、搜索、订阅；</li>
+            <li><strong>多人协作</strong>，需要统一的模板和校验。</li>
+          </ol>
+
+          <p>到那时再引入工具，而不是一开始就为「可能会有的规模」买单。软件设计里最昂贵的错误之一，就是提前解决一个还不存在的问题。</p>
+
+          <p>我更喜欢另一种扩展方式：<strong>保持页面静态，把动态能力交给独立的小服务。</strong>搜索可以用客户端索引，评论可以接 GitHub Discussions，订阅可以交给 RSS。每一个都是可替换的，不会把整个站点绑死。</p>
+
+          <p>写博客最重要的事情，永远是「写」。任何让你在打开编辑器之前就要先修工具链的东西，都值得被怀疑。</p>
+
+          <div class="callout">
+            <span class="callout-label">A small challenge</span>
+            <p>如果你也想做一个个人站点，试试给自己一个限制：不准用构建工具，不准引入框架，只允许 HTML、CSS 和一个 JS 文件。你会被迫思考什么才是真正必要的。</p>
+          </div>
+
+          <div class="article-end">
+            <span><i class="status-dot" aria-hidden="true"></i> END OF NOTE / 003</span>
+            <span>写于 China / Remote · 2026.10</span>
+          </div>
+
+          <a class="article-next" href="writing-as-a-developer.html">
+            <div>
+              <span>NEXT / 004</span>
+              <strong>写作是开发者的第二编译器</strong>
+            </div>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer article-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 2 29 9v14L16 30 3 23V9L16 2Z" stroke="currentColor" stroke-width="1.3"/><path d="M10 20V12l6 8 6-8v8" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        </span>
+        <div>
+          <strong>HXQ</strong>
+          <span>全栈开发者 / 独立构建者</span>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>© <span id="year">2026</span> HXQ</span>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="../index.html">返回首页</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="../feed.xml">RSS</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/article.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用 120 行 Canvas 代码，造一片会呼吸的星云 — HXQ</title>
+  <meta name="description" content="不用 Three.js，不引入任何依赖。从零实现一个轻量、克制、尊重性能的 Canvas 粒子网络。">
+  <meta name="theme-color" content="#05080b">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="用 120 行 Canvas 代码，造一片会呼吸的星云">
+  <meta property="og:description" content="从零实现一个轻量、克制、尊重性能的 Canvas 粒子网络。">
+  <meta property="og:url" content="https://hxq629.github.io/posts/canvas-particle-system.html">
+  <meta property="og:image" content="https://hxq629.github.io/assets/img/og.png">
+  <link rel="canonical" href="https://hxq629.github.io/posts/canvas-particle-system.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="HXQ · Blog" href="../feed.xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/article.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('nexus-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="article-page">
+  <a class="skip-link" href="#article">跳到正文</a>
+  <div class="article-progress" aria-hidden="true"><span id="readingProgress"></span></div>
+
+  <header class="site-header article-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="返回首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 2 29 9v14L16 30 3 23V9L16 2Z" stroke="currentColor" stroke-width="1.3"/><path d="M10 20V12l6 8 6-8v8" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-text">HXQ<span class="brand-slash">/</span><span class="brand-sub">LOG</span></span>
+      </a>
+      <nav class="article-nav" aria-label="文章导航">
+        <a class="article-back" href="../index.html">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>返回首页</span>
+        </a>
+        <a class="icon-btn" href="https://github.com/hxq629" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.17c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.95.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        </a>
+        <button class="icon-btn theme-btn" id="themeToggle" type="button" aria-label="切换主题" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.5 8.5 0 1 0 10.2 10.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-main" id="article">
+    <article>
+      <header class="article-hero">
+        <div class="article-kicker">
+          <span class="post-cat">CODE</span>
+          <span>2026.11.12</span>
+          <span>6 MIN READ</span>
+          <span>NOTE / 002</span>
+        </div>
+        <h1>用 120 行 Canvas 代码，造一片会呼吸的星云</h1>
+        <p class="article-lede">不用 Three.js，不引入任何依赖。只需要一张 canvas、一个循环，以及对「少即是多」的一点耐心，就能得到一个轻量、克制、真正为内容服务的背景。</p>
+        <div class="article-byline">
+          <img class="byline-avatar" src="../assets/img/avatar.png" onerror="this.onerror=null;this.src='../assets/img/avatar.svg'" alt="" width="34" height="34">
+          <strong>HXQ</strong>
+          <span class="byline-sep">/</span>
+          <span>Creative Coding</span>
+          <span class="byline-sep">/</span>
+          <span>约 1,800 字</span>
+        </div>
+      </header>
+
+      <div class="article-banner" aria-hidden="true">
+        <div class="banner-grid"></div>
+        <div class="banner-orbit o1"></div>
+        <div class="banner-orbit o2"></div>
+        <div class="banner-core">120<em>LINES OF LIGHT</em></div>
+        <span class="banner-meta">CANVAS / 002<br>PARTICLE FIELD NOTES</span>
+        <span class="banner-coord">FRAME 60FPS<br>NO DEPENDENCIES</span>
+      </div>
+
+      <div class="article-layout">
+        <aside class="toc" aria-label="文章目录">
+          <span class="toc-title">On this page</span>
+          <nav class="toc-list">
+            <a href="#why-particles">为什么是粒子</a>
+            <a href="#minimal-loop">最小可用循环</a>
+            <a href="#distance">距离决定关系</a>
+            <a href="#pointer">让鼠标有重量</a>
+            <a href="#performance">性能与体面</a>
+          </nav>
+          <p class="toc-note">完整代码已放在 GitHub。<br><a href="https://github.com/hxq629" target="_blank" rel="noopener">查看仓库 ↗</a></p>
+        </aside>
+
+        <div class="article-body">
+          <p>首页背景里的那片星云，最初只是我想验证一个念头：<strong>能不能用最少的代码，让一个静态页面「活」起来，但不打扰阅读？</strong></p>
+
+          <p>我试过视频背景、CSS 渐变动画、WebGL 着色器。视频太重，CSS 太规律，WebGL 对一个小博客来说又像用起重机搬一把椅子。最后我回到 Canvas 2D：它足够轻，足够可控，而且代码可以短到你能在一个下午读完。</p>
+
+          <p>最终版本不到 120 行（不含注释和空行）。下面是我构建它的完整思路。</p>
+
+          <h2 id="why-particles">为什么是粒子</h2>
+
+          <p>粒子系统有一种很特别的视觉性质：<strong>它既能表现秩序，也能表现随机。</strong>每个点都在独立运动，但整体又呈现出某种流动感。对于「技术」这个主题，它比渐变或几何图形更接近一种隐喻——系统由无数微小的单元组成，规则很简单，但涌现出来的行为很复杂。</p>
+
+          <p>但粒子也很容易做过头。节点太多会变成雪花屏，连线太亮会像蜘蛛网，鼠标交互太强会让人晕。我的目标是「背景音」而不是「主旋律」：</p>
+
+          <ul>
+            <li>节点数量控制在 26–86 之间，随视口面积变化；</li>
+            <li>半径 0.6–2.1px，只有极少数节点带光晕；</li>
+            <li>连线最大距离 135px，透明度随距离衰减；</li>
+            <li>鼠标影响半径 150px，力度不超过 0.35px/帧。</li>
+          </ul>
+
+          <p>这些数字不是随手写的，是反复看效果调出来的。它们共同决定了这片星云是「安静地呼吸」，还是「用力地表演」。</p>
+
+          <h2 id="minimal-loop">最小可用循环</h2>
+
+          <p>一个 Canvas 粒子系统只需要三件事：一组带位置和速度的节点、一个每帧更新并绘制的循环、以及在窗口尺寸变化时重建坐标系。</p>
+
+          <div class="code-block">
+            <div class="code-head"><span class="code-lang">js</span><span>setup.js</span></div>
+<pre><code><span class="token-keyword">const</span> canvas = document.querySelector(<span class="token-string">"#particleCanvas"</span>);
+<span class="token-keyword">const</span> ctx = canvas.getContext(<span class="token-string">"2d"</span>);
+<span class="token-keyword">let</span> width, height, dpr, nodes = [];
+
+<span class="token-keyword">function</span> <span class="token-fn">resize</span>() {
+  <span class="token-keyword">const</span> rect = canvas.getBoundingClientRect();
+  width = rect.width;
+  height = rect.height;
+  dpr = Math.min(window.devicePixelRatio || <span class="token-number">1</span>, <span class="token-number">2</span>);
+
+  canvas.width = Math.round(width * dpr);
+  canvas.height = Math.round(height * dpr);
+  ctx.setTransform(dpr, <span class="token-number">0</span>, <span class="token-number">0</span>, dpr, <span class="token-number">0</span>, <span class="token-number">0</span>);
+
+  nodes = <span class="token-fn">createNodes</span>();
+}
+
+<span class="token-keyword">function</span> <span class="token-fn">createNodes</span>() {
+  <span class="token-keyword">const</span> count = Math.max(<span class="token-number">26</span>, Math.min(<span class="token-number">86</span>, Math.round(width * height / <span class="token-number">22000</span>)));
+  <span class="token-keyword">return</span> Array.from({ length: count }, () =&gt; ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    vx: (Math.random() - <span class="token-number">0.5</span>) * <span class="token-number">0.22</span>,
+    vy: (Math.random() - <span class="token-number">0.5</span>) * <span class="token-number">0.22</span>,
+    r: Math.random() * <span class="token-number">1.5</span> + <span class="token-number">0.6</span>,
+    phase: Math.random() * Math.PI * <span class="token-number">2</span>
+  }));
+}</code></pre>
+          </div>
+
+          <p>这里最重要的其实是 <code>dpr</code>。很多人只设置 <code>canvas.width = width</code>，在 Retina 屏幕上就会得到一片模糊的像素。正确做法是把画布的实际像素放大，再用 <code>setTransform</code> 把逻辑坐标缩回来。这样你后面所有绘制代码都可以继续用 CSS 像素思考。</p>
+
+          <p>粒子数量用面积除以 22000 来估算，而不是固定值。手机屏幕小，节点自然少；大屏可以稍微多一点，但上限仍是 86，避免性能突然崩塌。</p>
+
+          <h2 id="distance">距离决定关系</h2>
+
+          <p>粒子本身只是点。真正让它「像星云」的，是点与点之间的连线。规则很简单：如果两个节点的距离小于阈值，就画一条线，透明度随距离线性衰减。</p>
+
+          <div class="code-block">
+            <div class="code-head"><span class="code-lang">js</span><span>connect.js</span></div>
+<pre><code><span class="token-keyword">function</span> <span class="token-fn">draw</span>() {
+  ctx.clearRect(<span class="token-number">0</span>, <span class="token-number">0</span>, width, height);
+  <span class="token-keyword">const</span> maxDist = width &lt; <span class="token-number">700</span> ? <span class="token-number">105</span> : <span class="token-number">135</span>;
+
+  <span class="token-keyword">for</span> (<span class="token-keyword">let</span> i = <span class="token-number">0</span>; i &lt; nodes.length; i++) {
+    <span class="token-keyword">for</span> (<span class="token-keyword">let</span> j = i + <span class="token-number">1</span>; j &lt; nodes.length; j++) {
+      <span class="token-keyword">const</span> a = nodes[i], b = nodes[j];
+      <span class="token-keyword">const</span> dx = a.x - b.x, dy = a.y - b.y;
+      <span class="token-keyword">const</span> dist = Math.hypot(dx, dy);
+      <span class="token-keyword">if</span> (dist &gt; maxDist) <span class="token-keyword">continue</span>;
+
+      ctx.beginPath();
+      ctx.strokeStyle = <span class="token-string">`rgba(99, 242, 200, ${(1 - dist / maxDist) * 0.12})`</span>;
+      ctx.lineWidth = <span class="token-number">0.6</span>;
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.stroke();
+    }
+  }
+}</code></pre>
+          </div>
+
+          <p>这段双重循环是 O(n²)。86 个节点最多产生 3655 次距离计算，对现代浏览器来说微不足道。但如果节点增加到 500，就会变成 12 万次每帧，立刻成为瓶颈。这是为什么我把上限设在 86，而不是「越多越好看」。</p>
+
+          <p>另一个细节：不要每帧都重新设置 <code>strokeStyle</code> 为一个新字符串。字符串拼接和颜色解析都有成本。更高效的做法是预生成几档透明度，或者用 <code>ctx.globalAlpha</code> 配合固定颜色。这个项目里节点很少，影响不大，但知道边界在哪里很重要。</p>
+
+          <blockquote>
+            <p>性能优化不是等到卡了才做，而是在设计参数时就问：这个数字放大十倍，会发生什么？</p>
+          </blockquote>
+
+          <h2 id="pointer">让鼠标有重量</h2>
+
+          <p>鼠标交互是最容易破坏克制感的部分。只要力度大一点，粒子就会像被吸尘器吸走，整个背景立刻从「星云」变成「果冻」。</p>
+
+          <p>我用的是一种很轻的排斥力：只在 150px 半径内生效，力度随距离衰减，每帧最多推动 0.35px。同时，鼠标与附近节点之间会画出极淡的连线，像探照灯扫过夜空。</p>
+
+          <div class="code-block">
+            <div class="code-head"><span class="code-lang">js</span><span>pointer.js</span></div>
+<pre><code><span class="token-keyword">const</span> pointer = { x: -<span class="token-number">9999</span>, y: -<span class="token-number">9999</span>, active: <span class="token-keyword">false</span> };
+
+canvas.addEventListener(<span class="token-string">"pointermove"</span>, (event) =&gt; {
+  <span class="token-keyword">const</span> rect = canvas.getBoundingClientRect();
+  pointer.x = event.clientX - rect.left;
+  pointer.y = event.clientY - rect.top;
+  pointer.active = <span class="token-keyword">true</span>;
+});
+
+<span class="token-comment">// 在每帧更新中</span>
+<span class="token-keyword">if</span> (pointer.active) {
+  <span class="token-keyword">const</span> dx = node.x - pointer.x;
+  <span class="token-keyword">const</span> dy = node.y - pointer.y;
+  <span class="token-keyword">const</span> dist = Math.hypot(dx, dy);
+  <span class="token-keyword">if</span> (dist &lt; <span class="token-number">150</span> &amp;&amp; dist &gt; <span class="token-number">0.1</span>) {
+    <span class="token-keyword">const</span> force = (<span class="token-number">150</span> - dist) / <span class="token-number">150</span>;
+    node.x += (dx / dist) * force * <span class="token-number">0.35</span>;
+    node.y += (dy / dist) * force * <span class="token-number">0.35</span>;
+  }
+}</code></pre>
+          </div>
+
+          <p>注意 <code>dist &gt; 0.1</code> 这个判断。没有它，当鼠标正好落在节点上时会出现除以零，节点位置变成 <code>NaN</code>，然后整片星云瞬间消失。这种 bug 在本地很难遇到，但用户真的会把鼠标停在某个点上。</p>
+
+          <p>还有一个体验细节：当指针离开画布时，把坐标设回 <code>-9999</code> 并关闭 <code>active</code>，而不是保留最后位置。否则鼠标移出后，那片区域会一直有一个看不见的引力源。</p>
+
+          <h2 id="performance">性能与体面</h2>
+
+          <p>一个背景动画是否「体面」，不取决于它有多炫，而取决于它在什么情况下停下来。</p>
+
+          <p>这个实现做了四件事：</p>
+
+          <ol>
+            <li><strong>限制 DPR 为 2</strong>，避免 3x 屏幕上无意义的像素开销；</li>
+            <li><strong>页面隐藏时取消 rAF</strong>，不在后台烧 CPU；</li>
+            <li><strong>监听 <code>prefers-reduced-motion</code></strong>，为敏感用户只绘制一帧静态画面；</li>
+            <li><strong>窗口 resize 做 180ms 防抖</strong>，避免拖动窗口时反复重建。</li>
+          </ol>
+
+          <p>最后一点经常被忽略。浏览器在拖动窗口时会连续触发 <code>resize</code>，如果你每次都重建节点数组，画面会疯狂闪烁。加一个简单的 <code>setTimeout</code> 防抖，体验就完全不同。</p>
+
+          <p>至于「120 行」这个数字，其实不重要。重要的是每一行都知道自己为什么存在。一个 500 行的粒子库可以很强大，但如果你只需要一片安静的背景，120 行就足够了。</p>
+
+          <div class="callout">
+            <span class="callout-label">Try it yourself</span>
+            <p>打开开发者工具，把 <code>maxDist</code> 改成 400，再把透明度改成 0.5。你会立刻看到「过度设计」长什么样。然后改回来，感受一下克制带来的差别。</p>
+          </div>
+
+          <p>下次你看到一个让你想停留的背景，不妨问自己：它是在服务内容，还是在服务自己？好的背景应该像空气——你平时不会注意它，但抽走之后，整个空间会突然变得难以呼吸。</p>
+
+          <div class="article-end">
+            <span><i class="status-dot" aria-hidden="true"></i> END OF NOTE / 002</span>
+            <span>写于 China / Remote · 2026.11</span>
+          </div>
+
+          <a class="article-next" href="static-blog-architecture.html">
+            <div>
+              <span>NEXT / 003</span>
+              <strong>零构建静态博客：把复杂留给思考，把简单留给发布</strong>
+            </div>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer article-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 2 29 9v14L16 30 3 23V9L16 2Z" stroke="currentColor" stroke-width="1.3"/><path d="M10 20V12l6 8 6-8v8" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        </span>
+        <div>
+          <strong>HXQ</strong>
+          <span>全栈开发者 / 独立构建者</span>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>© <span id="year">2026</span> HXQ</span>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="../index.html">返回首页</a>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <a href="../feed.xml">RSS</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/article.js" defer></script>
+</body>
+</html>
